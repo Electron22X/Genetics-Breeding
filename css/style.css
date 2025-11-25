@@ -1,0 +1,304 @@
+/* ===================== ROOT VARIABLES ===================== */
+:root {
+    /* Theme Colors */
+    --bg1: #a4d294;                     /* Gradient 1 */
+    --bg2: #004e34;                     /* Gradient 2 */
+
+    --text: #ffffff;                    /* Global text color */
+    --card-bg: rgba(255, 255, 255, 0.224);
+    --border-glass: rgba(255, 255, 255, 0.486);
+
+    --highlight: #448908;               /* Soft green */
+    --highlight-strong: #074e34;        /* Strong green */
+
+    --input-bg: rgba(255,255,255,0.08);
+    --input-border: rgba(255,255,255,0.3);
+
+    --button-bg: #10b981;
+    --button-hover: #077451;
+
+    --table-header: rgba(16,185,129,0.4);
+    --table-cell-bg: rgba(255,255,255,0.08);
+    --table-cell-hover: rgba(110,231,183,0.3);
+
+    --error-bg: rgba(255,0,0,0.2);
+    --error-border: #ff6b6b;
+
+    --font-main: "Poppins", Arial, sans-serif;
+}
+
+/* ===================== GLOBAL RESET ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===================== BODY ===================== */
+body {
+    font-family: var(--font-main);
+    min-height: 100vh;
+    padding: 40px 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===================== GLASS CARD ===================== */
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 35px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    color: var(--text);
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================== TITLES ===================== */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeText 1.3s ease forwards;
+}
+
+h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: var(--highlight);
+}
+
+@keyframes fadeText {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== INPUT FIELDS ===================== */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--highlight);
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 8px;
+
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+
+    transition: 0.25s ease;
+}
+
+input:focus {
+    border-color: var(--highlight);
+    transform: scale(1.03);
+    box-shadow: 0 0 12px var(--highlight);
+    outline: none;
+}
+
+/* ===================== BUTTON ===================== */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+
+    background: var(--button-bg);
+    color: var(--text);
+
+    transition: 0.3s ease;
+    animation: buttonPulse 2.2s infinite ease-in-out;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255,255,255,0.6);
+    background: var(--button-hover);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+@keyframes buttonPulse {
+    0% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+    50% { box-shadow: 0 0 12px rgba(255,255,255,0.45); }
+    100% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+}
+
+/* ===================== RESULT AREA ===================== */
+#result {
+    margin-top: 25px;
+    animation: fadeResults 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeResults {
+    to { opacity: 1; }
+}
+
+.results-summary {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 20px;
+
+    border-left: 4px solid var(--highlight-strong);
+    animation: fadeUp 1s ease forwards;
+}
+
+.genotype-ratio {
+    padding: 12px;
+    background: var(--card-bg);
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 4px solid var(--highlight);
+    animation: fadeUp 0.5s ease forwards;
+}
+
+/* ===================== ERROR BOX ===================== */
+.error {
+    background: var(--error-bg);
+    color: #ffe1e1;
+    padding: 15px;
+
+    border-left: 4px solid var(--error-border);
+    border-radius: 10px;
+    margin-bottom: 15px;
+
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    30% { transform: translateX(-5px); }
+    60% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* ===================== PUNNETT SQUARE ===================== */
+.punnett-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    animation: fadeUp 1s ease forwards;
+}
+
+.dropdown-header {
+    cursor: pointer;
+    padding: 10px;
+    background: rgba(16,185,129,0.4);
+    border-radius: 10px;
+    margin-bottom: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: all 0.3s ease;
+}
+
+.dropdown-header:hover {
+    background: rgba(16,185,129,0.6);
+    transform: translateX(5px);
+}
+
+.dropdown-arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.punnett-table {
+    border-collapse: collapse;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.punnett-table th,
+.punnett-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border: 2px solid rgba(255,255,255,0.2);
+    font-size: 16px;
+    font-family: var(--font-main);
+}
+
+.punnett-table th {
+    background: var(--table-header);
+    font-weight: bold;
+    color: var(--text);
+}
+
+.punnett-table td {
+    background: var(--table-cell-bg);
+    color: var(--text);
+    transition: 0.3s ease;
+}
+
+.punnett-table td:hover {
+    background: var(--table-cell-hover);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--highlight);
+}
+
+.punnett-table .header-cell {
+    background: var(--table-header);
+    font-weight: bold;
+}
+
+.punnett-table .empty-cell {
+    background: rgba(255,255,255,0.05);
+}

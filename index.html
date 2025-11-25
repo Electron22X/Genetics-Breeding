@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genetics Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Genetics Calculator</h1>
+        
+        <div class="input-group">
+            <label for="parent1">Parent 1 Genotype:</label>
+            <input type="text" id="parent1" placeholder="AaBbCc">
+        </div>
+        
+        <div class="input-group">
+            <label for="parent2">Parent 2 Genotype:</label>
+            <input type="text" id="parent2" placeholder="aabbCc">
+        </div>
+        
+        <button onclick="calculateBreeding()">Calculate Offspring</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
